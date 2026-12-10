@@ -34,6 +34,13 @@
     "/docs/meta/why/": "quizzes/meta-why.json",
     "/docs/meta/contributing/": "quizzes/meta-contributing.json",
     "/docs/build-an-application/app-intro/": "quizzes/build-an-application-app-intro.json",
-    "/docs/build-an-application/http-server/": "quizzes/build-an-application-http-server.json"
+    "/docs/build-an-application/http-server/": "quizzes/build-an-application-http-server.json",
+    "/docs/build-an-application/command-line/": "quizzes/build-an-application-command-line.json",
+    "/docs/build-an-application/io/": "quizzes/build-an-application-io.json",
+    "/docs/build-an-application/json/": "quizzes/build-an-application-json.json",
+    "/docs/build-an-application/time/": "quizzes/build-an-application-time.json",
+    "/docs/build-an-application/revisiting-time-with-synctest/": "quizzes/build-an-application-revisiting-time-with-synctest.json",
+    "/docs/build-an-application/websockets/": "quizzes/build-an-application-websockets.json",
+    "/docs/go-fundamentals/math/": "quizzes/go-fundamentals-math.json"
   }
 }

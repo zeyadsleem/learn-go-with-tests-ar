@@ -1,0 +1,55 @@
+{
+  "id": "learn-go-with-tests-ar/docs/build-an-application/websockets",
+  "title": "الـ WebSockets",
+  "version": 1,
+  "questions": [
+    {
+      "id": "what-moves-to-browser",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا تريد مالكة المنتج أن يُنقل إلى المتصفح؟",
+      "options": [
+        "وظائف تطبيق سطر الأوامر: مربع نص لإدخال عدد اللاعبين، وعرض قيمة الرهان الإجباري وتحديثها تلقائيًا، وإمكانية إعلان الفائز ليُحفظ في قاعدة البيانات",
+        "لوحة تحكم لقاعدة البيانات",
+        "محرر شيفرة",
+        "أداة لتوليد تقارير PDF"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«تفضّل لو استطعنا نقل تلك الوظائف إلى المتصفح. فهي تتخيّل صفحة ويب بها مربع نص يتيح للمستخدم إدخال عدد اللاعبين، وعندما يرسل النموذج (form) تعرض الصفحة قيمة الرهان الإجباري وتحدّثها تلقائيًا عند الحاجة... ويمكن للمستخدم إعلان الفائز فيُحفظ في قاعدة البيانات»."
+    },
+    {
+      "id": "gorilla",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي مكتبة خارجية استُخدمت للتعامل مع WebSockets؟",
+      "options": [
+        "`github.com/gorilla/websocket`",
+        "`net/websocket` من المكتبة القياسية",
+        "`github.com/labstack/echo`",
+        "`nhooyr.io/websocket`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«لأول مرة سنستخدم مكتبة خارجية حتى نستطيع التعامل مع WebSockets. شغّل go get github.com/gorilla/websocket. سيجلب هذا كود مكتبة Gorilla WebSocket»."
+    },
+    {
+      "id": "readmessage",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ماذا تفعل `conn.ReadMessage()` في المعالج الجديد؟",
+      "options": [
+        "تنتظر حتى تصل رسالة على الاتصال، وبمجرد وصول واحدة تُستخدم لتسجيل الفائز عبر `RecordWin`",
+        "ترسل رسالة إلى المتصفح",
+        "تفتح اتصال WebSocket جديدًا",
+        "تغلق الخادم"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«تنتظر conn.ReadMessage() حتى تصل رسالة على الاتصال. وبمجرد وصول واحدة نستخدمها في RecordWin. وهذا سيغلق اتصال WebSocket في النهاية»."
+    }
+  ]
+}
