@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "host": ".markdown",
+  "quizzes": {
+    "/docs/go-fundamentals/hello-world/": "quizzes/hello-world.json",
+    "/docs/go-fundamentals/integers/": "quizzes/integers.json",
+    "/docs/go-fundamentals/iteration/": "quizzes/iteration.json",
+    "/docs/go-fundamentals/maps/": "quizzes/maps.json"
+  }
+}

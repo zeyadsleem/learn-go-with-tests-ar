@@ -1,0 +1,61 @@
+{
+  "id": "learn-go-with-tests-ar/docs/go-fundamentals/iteration",
+  "title": "التكرار",
+  "version": 1,
+  "questions": [
+    {
+      "id": "only-for",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي كلمات الحلقات تستطيع استخدامها في Go؟",
+      "options": ["`for` وحدها", "`for` و`while`", "`do` و`until`", "`for` و`do` و`while`"],
+      "answer": ["0"],
+      "explanation": "لا توجد في Go كلمات مثل `while` و`do` و`until`، وكل ما يمكنك استخدامه هو `for`، وهذا شيء جيد."
+    },
+    {
+      "id": "parens",
+      "type": "true-false",
+      "difficulty": 1,
+      "prompt": "تُكتب حلقة `for` في Go بأقواس حول مكوناتها الثلاثة هكذا: `for (i := 0; i < 5; i++)`.",
+      "options": ["صحيح", "خطأ"],
+      "answer": ["1"],
+      "explanation": "خطأ. على عكس C وJava وJavaScript، لا أقواس تحيط بالمكونات الثلاثة، أما الأقواس المعقوفة `{ }` فمطلوبة دائمًا."
+    },
+    {
+      "id": "benchmark-command",
+      "type": "fill-blank",
+      "difficulty": 2,
+      "prompt": "ما الأمر الذي يشغّل قياسات الأداء (benchmarks)؟ اكتب الأمر كاملًا.",
+      "answer": ["go test -bench=.", "go test -bench ."],
+      "explanation": "`go test -bench=.` يشغّل قياسات الأداء. وعلى Windows PowerShell تكتب `go test -bench=\".\"`."
+    },
+    {
+      "id": "strings-builder",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "لماذا استبدلنا `repeated += character` بـ `strings.Builder`؟",
+      "options": [
+        "لأن النصوص في Go غير قابلة للتغيير، فكل دمج ينسخ الذاكرة، و`Builder` يقلل النسخ",
+        "لأن `+=` لا تعمل داخل الحلقات",
+        "لأن `Builder` يطبع النص مباشرة إلى الشاشة",
+        "لأن `Builder` يمنع أخطاء الترجمة"
+      ],
+      "answer": ["0"],
+      "explanation": "النصوص غير قابلة للتغيير (immutable)، وكل دمج ينسخ ذاكرة جديدة. و`strings.Builder` يوفّر `WriteString` ثم `String()` لتقليل هذه النسخ."
+    },
+    {
+      "id": "b-loop",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "داخل `BenchmarkRepeat` نكتب `for b.Loop()`. ماذا يعني ذلك؟",
+      "options": [
+        "أن الحلقة تستمر طالما أن `Loop()` تعيد `true`، والإطار يحدد عدد التكرارات",
+        "أنها تنفّذ الحلقة خمس مرات فقط",
+        "أنها تقيس الوقت الكلي للبرنامج",
+        "أنها تتوقف عند أول خطأ"
+      ],
+      "answer": ["0"],
+      "explanation": "`Loop()` تعيد `true` طالما ينبغي أن يستمر القياس، وبعد أن تعيد `false` يحتوي `b.N` على إجمالي التكرارات. ويُقاس وقت جسم الحلقة فقط."
+    }
+  ]
+}

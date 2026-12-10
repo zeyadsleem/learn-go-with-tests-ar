@@ -1,0 +1,47 @@
+{
+  "id": "learn-go-with-tests-ar/docs/go-fundamentals/maps",
+  "title": "الـ Maps",
+  "version": 1,
+  "questions": [
+    {
+      "id": "key-type",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ما الشرط في نوع مفتاح الـ map؟",
+      "options": [
+        "أن يكون نوعًا قابلًا للمقارنة (comparable)",
+        "أن يكون نصًا فقط",
+        "أن يكون نوعًا رقميًا فقط",
+        "ألا يكون نوعًا مركّبًا"
+      ],
+      "answer": ["0"],
+      "explanation": "بلا القدرة على معرفة ما إذا كان مفتاحان متساويان، لا سبيل إلى التأكد من الحصول على القيمة الصحيحة، ولهذا يجب أن يكون نوع المفتاح قابلًا للمقارنة."
+    },
+    {
+      "id": "value-type",
+      "type": "true-false",
+      "difficulty": 1,
+      "prompt": "يمكن أن يكون نوع القيمة في الـ map أي نوع تريده، حتى خريطة أخرى.",
+      "options": ["صحيح", "خطأ"],
+      "answer": ["0"],
+      "explanation": "صحيح. نوع المفتاح مقيّد بأن يكون قابلًا للمقارنة، أما نوع القيمة فيمكن أن يكون أي نوع، بل خريطة أخرى."
+    },
+    {
+      "id": "read-value",
+      "type": "fill-blank",
+      "difficulty": 1,
+      "prompt": "لديك خريطة اسمها `dictionary`، وتريد قيمة المفتاح `word`. اكتب التعبير الذي يقرأ القيمة.",
+      "answer": ["dictionary[word]"],
+      "explanation": "الحصول على قيمة من الـ map يشبه الحصول على قيمة من مصفوفة عبر `map[key]`، ومن هنا جاءت `dictionary[word]`."
+    },
+    {
+      "id": "declaration",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أي تعريف صحيح لخريطة مفاتيحها وقيمها من النوع `string`؟",
+      "options": ["`map[string]string`", "`map[string, string]`", "`map(string, string)`", "`[string]string`"],
+      "answer": ["0"],
+      "explanation": "التعريف يبدأ بكلمة `map` ويحتاج نوعين: نوع المفتاح داخل `[]`، ونوع القيمة بعده مباشرة."
+    }
+  ]
+}
