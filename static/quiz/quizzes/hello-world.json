@@ -1,0 +1,62 @@
+{
+  "id": "learn-go-with-tests-ar/docs/go-fundamentals/hello-world",
+  "title": "مرحبًا بالعالم",
+  "version": 1,
+  "questions": [
+    {
+      "id": "test-file-name",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "لديك ملف `hello.go` فيه دالة `Hello`. أي اسم ملف يجعل `go test` يكتشف الاختبار؟",
+      "options": ["hello.go", "hello_test.go", "test_hello.go", "hello.test.go"],
+      "answer": ["1"],
+      "explanation": "قاعدة التسمية في هذا الفصل: يجب أن يكون ملف الاختبار باسم مثل `xxx_test.go`. وملف `hello.go` نفسه ملف مصدر عادي، لا يُشغَّل فيه الاختبار."
+    },
+    {
+      "id": "go-mod-init",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ظهر لك الخطأ `go: cannot find main module`. ماذا يفعل الأمر `go mod init example.com/hello`؟",
+      "options": [
+        "ينشئ ملف `go.mod` يعرّف وحدتك، فتستطيع تشغيل `go test`",
+        "يثبّت حزمة `fmt` في مشروعك",
+        "يشغّل الاختبارات تلقائيًا بعد إنشائه",
+        "يحذف ملف `hello.go` ويعيد إنشاءه"
+      ],
+      "answer": ["0"],
+      "explanation": "الملف `go.mod` يخبر أدوات `go` بمعلومات أساسية عن كودك. ومن المفيد أن يحتوي اسم الوحدة على نقطة، مثل `.com` في `example.com/hello`."
+    },
+    {
+      "id": "test-signature",
+      "type": "true-false",
+      "difficulty": 1,
+      "prompt": "يمكن أن تأخذ دالة الاختبار أكثر من وسيط واحد، ما دامت تبدأ بـ `Test`.",
+      "options": ["صحيح", "خطأ"],
+      "answer": ["1"],
+      "explanation": "خطأ. تأخذ دالة الاختبار وسيطًا واحدًا فقط هو `t *testing.T`، وهو خطافك إلى إطار الاختبار مثل `t.Fail()`."
+    },
+    {
+      "id": "func-keyword",
+      "type": "fill-blank",
+      "difficulty": 1,
+      "prompt": "ما الكلمة المفتاحية التي تسبق تعريف أي دالة في Go؟ اكتبها وحدها.",
+      "answer": ["func"],
+      "explanation": "`func` تعرّف دالة لها اسم وجسم، مثل `func Hello() string`."
+    },
+    {
+      "id": "domain-vs-side-effects",
+      "type": "multiple-select",
+      "difficulty": 2,
+      "prompt": "الفصل يفصل كود المجال عن الآثار الجانبية ليصبح الاختبار أسهل. أي العبارات التالية صحيحة؟",
+      "options": [
+        "الطباعة عبر `fmt.Println` أثر جانبي",
+        "النص الذي تعيده `Hello` هو كود المجال",
+        "على الاختبار أن يستدعي `fmt.Println` ليتحقق من المخرج",
+        "بعد فصل `Hello` عن `main` صار من الممكن اختبارها دون طباعة"
+      ],
+      "answer": ["0", "1", "3"],
+      "explanation": "`fmt.Println` يكتب إلى stdout، وهو أثر جانبي. الاختبار يفحص القيمة التي تعيدها `Hello` مباشرة، فلا يحتاج إلى طباعة ولا إلى قراءة المخرج.",
+      "hints": ["راجع الجزء الذي يقارن `got` بـ `want` في `TestHello`."]
+    }
+  ]
+}
