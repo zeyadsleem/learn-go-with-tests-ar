@@ -29,6 +29,7 @@
   var CFG = window.ArabicQuizConfig || {};
   var STORE_PREFIX = CFG.storagePrefix || 'arabic-quiz:';
   var TEXT_TYPES = { 'fill-blank': 1, 'short-answer': 1, 'predict-output': 1 };
+  var KEYS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح'];
   var MULTI_TYPES = { 'multiple-select': 1 };
 
   /* ---------- small helpers ---------- */
@@ -200,7 +201,7 @@
       var chosen = [];
       var buttons = opts.map(function (text, oi) {
         var b = make('button', 'aq-opt', { type: 'button', 'data-index': String(oi), 'aria-pressed': 'false' });
-        b.appendChild(make('span', 'aq-key', { text: String.fromCharCode(1571 + oi) }));
+        b.appendChild(make('span', 'aq-key', { text: KEYS[oi % KEYS.length] }));
         b.appendChild(make('span', 'aq-opt-text', { html: rich(text).replace(/^<p>|<\/p>$/g, '') }));
         b.addEventListener('click', function () {
           if (b.disabled) return;
