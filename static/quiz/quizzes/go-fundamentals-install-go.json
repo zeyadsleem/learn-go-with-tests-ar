@@ -1,0 +1,55 @@
+{
+  "id": "learn-go-with-tests-ar/docs/go-fundamentals/install-go",
+  "title": "تثبيت Go وتجهيز بيئة عمل منتجة",
+  "version": 1,
+  "questions": [
+    {
+      "id": "modules-default",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "منذ أي إصدار أصبحت وحدات Go (Modules) وضع البناء الافتراضي، ولماذا لا يُنصح باستخدام `GOPATH`؟",
+      "options": [
+        "منذ Go 1.16 (أُضيفت في 1.11)، لأن الوحدات تحل مشكلات إدارة الاعتماديات واختيار الإصدارات والبناء القابل للتكرار وتتيح تشغيل كود Go خارج `GOPATH`",
+        "منذ Go 1.0، لأن `GOPATH` أبطأ في الترجمة",
+        "منذ Go 1.21، لأن `GOPATH` لا يدعم الشبكة",
+        "لم تصبح افتراضية أبداً"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«أضافت Go 1.11 الوحدات، وهي وضع البناء الافتراضي منذ Go 1.16، لذلك لا يُنصح باستخدام GOPATH. تحل الوحدات مشكلات إدارة الاعتماديات (dependencies) واختيار الإصدارات والبناء القابل للتكرار (reproducible builds)، كما أنها تتيح تشغيل كود Go خارج GOPATH»."
+    },
+    {
+      "id": "golangci-lint",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الأداة التي يقترحها الفصل لتحسين الفاحص الافتراضي (linter)؟",
+      "options": [
+        "GolangCI-Lint",
+        "gofmt",
+        "go vet",
+        "Delve"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يمكنك تحسين الفاحص الافتراضي باستخدام GolangCI-Lint. ويمكن تثبيته هكذا»."
+    },
+    {
+      "id": "awesome-go",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "أين يشير الفصل إلى القائمة الكاملة للمنتجات والمكوّنات المفيدة في منظومة Go؟",
+      "options": [
+        "https://awesome-go.com",
+        "https://pkg.go.dev",
+        "https://go.dev/wiki",
+        "https://golangci-lint.run"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«تمتلك Go نظامًا ضخمًا من المنتجات الخارجية، وقد ذكرنا هنا بعض المكوّنات المفيدة. وللاطلاع على القائمة الكاملة، راجع https://awesome-go.com»."
+    }
+  ]
+}

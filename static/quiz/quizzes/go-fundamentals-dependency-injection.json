@@ -1,0 +1,55 @@
+{
+  "id": "learn-go-with-tests-ar/docs/go-fundamentals/dependency-injection",
+  "title": "حقن الاعتماديات (Dependency Injection)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "buffer-as-writer",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "لماذا أمكن تمرير `bytes.Buffer` إلى دالة `Greet`؟",
+      "options": [
+        "لأنه يحقق واجهة `Writer` بامتلاكه الطريقة `Write(p []byte) (n int, err error)`",
+        "لأنه نوع مصفوفة يقبل النصوص",
+        "لأن `Greet` تقبل أي قيمة",
+        "لأنه موروث من `os.File`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«نوع Buffer من حزمة bytes يحقق واجهة Writer، لأنه يملك الـ method Write(p []byte) (n int, err error). لذا سنستخدمه في اختبارنا لنمرّره بصفته Writer، ثم يمكننا فحص ما كُتب إليه بعد استدعاء Greet»."
+    },
+    {
+      "id": "fprintf-vs-printf",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما الفرق بين `fmt.Fprintf` و`fmt.Printf`؟",
+      "options": [
+        "`fmt.Fprintf` يأخذ `Writer` لإرسال النص إليه، بينما `fmt.Printf` يطبع افتراضياً إلى stdout",
+        "`Fprintf` أبطأ لأنه يكتب إلى الملفات فقط",
+        "`Printf` يأخذ `Writer` و`Fprintf` لا",
+        "لا فرق بينهما"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«تذكّر أن fmt.Fprintf مثل fmt.Printf، لكنه يأخذ Writer لإرسال النص إليه، بينما fmt.Printf يطبع افتراضيًا إلى stdout»."
+    },
+    {
+      "id": "why-di-helps",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "لماذا كانت الجولة الأولى من الكود صعبة الاختبار، وماذا أتاح حقن الاعتمادية؟",
+      "options": [
+        "لأنها كانت تكتب البيانات إلى مكان لا نتحكم فيه، فحقن الاعتمادية أتاح التحكم في المكان الذي تُكتب فيه البيانات وصار الكود قابلاً للاختبار",
+        "لأنها كانت تحتوي أخطاء في الصياغة، وحقن الاعتمادية أصلحها",
+        "لأنها كانت تستخدم goroutines كثيرة، وحقن الاعتمادية ألغاها",
+        "لأنها لم تكن تحتوي اختبارات، وحقن الاعتمادية كتب الاختبارات"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«لم تكن الجولة الأولى من كودنا سهلة الاختبار لأنها كانت تكتب البيانات إلى مكان لا نتحكم فيه. وبدفع من اختباراتنا أعدنا هيكلة الكود حتى نتمكن من التحكم في المكان الذي تُكتب فيه البيانات عبر حقن اعتمادية»."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "learn-go-with-tests-ar/docs/build-an-application/json",
+  "title": "JSON والتوجيه والدمج",
+  "version": 1,
+  "questions": [
+    {
+      "id": "league-endpoint",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "ما نقطة النهاية الجديدة التي يطلبها مالك المنتج في هذا الفصل؟",
+      "options": [
+        "`/league` التي تُرجع قائمة بكل اللاعبين المخزَّنين على هيئة JSON",
+        "`/players` التي تحذف لاعبًا",
+        "`/score` التي تزيد النقاط",
+        "`/league` التي تُرجع صفحة HTML"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«ولمالك المنتج (product owner) متطلب جديد: نقطة نهاية (endpoint) جديدة اسمها /league تُرجع قائمة بكل اللاعبين المخزَّنين. وتريد أن تُعاد هذه القائمة على هيئة JSON»."
+    },
+    {
+      "id": "servemux",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ما `ServeMux`؟",
+      "options": [
+        "آلية توجيه مدمجة في Go تتيح ربط معالجات `http.Handler` بمسارات طلبات معيّنة",
+        "خادم HTTP كامل",
+        "نوع لتخزين اللاعبين",
+        "أداة لتحليل JSON"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«تمتلك Go آلية توجيه مدمجة اسمها ServeMux (موزّع الطلبات، request multiplexer) تتيح لك ربط معالجات http.Handler بمسارات طلبات معيّنة»."
+    },
+    {
+      "id": "why-not-json-text",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "لماذا لا نختبر نص JSON نفسه كما يشرح الفصل؟",
+      "options": [
+        "لأن تلك الاختبارات هشّة إذا غيّرت نموذج البيانات، وصعبة التنقيح، وضعيفة التعبير عن القصد",
+        "لأن Go لا تدعم مقارنة النصوص",
+        "لأن JSON لا يمكن تحليله في الاختبارات",
+        "لأن النص أطول من الذاكرة"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«الاختبارات التي تتحقق من نصوص JSON تعاني المشكلات التالية: الهشاشة. إذا غيّرت نموذج البيانات (data-model) ستفشل اختباراتك. صعوبة التنقيح... ضعف التعبير عن القصد»."
+    }
+  ]
+}
