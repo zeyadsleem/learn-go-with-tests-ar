@@ -1,0 +1,55 @@
+{
+  "id": "learn-go-with-tests-ar/docs/go-fundamentals/structs-methods-and-interfaces",
+  "title": "Structs والـ Methods والـ Interfaces",
+  "version": 1,
+  "questions": [
+    {
+      "id": "struct-purpose",
+      "type": "multiple-choice",
+      "difficulty": 1,
+      "prompt": "لماذا عرّفنا نوع `Rectangle` بدلًا من الاستمرار بدوال تأخذ العرض والارتفاع؟",
+      "options": [
+        "لأن الكود لم يكن يحتوي على شيء صريح عن المستطيلات، فقد يمرّر مطور غير منتبه عرض وارتفاع مثلث ويحصل على إجابة خاطئة",
+        "لأن الدوال لا تقبل `float64`",
+        "لأن الـ struct أسرع في التنفيذ",
+        "لأن Go تمنع دالتين بالاسم نفسه"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«كودنا يؤدي المهمة، لكنه لا يحتوي على أي شيء صريح عن المستطيلات. وقد يحاول مطور غير منتبه تمرير عرض وارتفاع مثلث إلى هذه الدوال دون أن يدرك أنها ستُرجع إجابة خاطئة... الحل الأنيق هو تعريف type خاص بنا اسمه Rectangle»."
+    },
+    {
+      "id": "method-syntax",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ما صياغة تعريف الـ method، وما الفرق بينها وبين الدالة؟",
+      "options": [
+        "`func (receiverName ReceiverType) MethodName(args)`، والفرق الوحيد هو صياغة مستقبِل الـ method",
+        "`func MethodName(receiverName ReceiverType, args)`، والفرق في ترتيب الوسائط",
+        "لا فرق بينهما إطلاقاً",
+        "`method (ReceiverType) MethodName()` بلا كلمة `func`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«صياغة تعريف الـ methods تكاد تكون نفس صياغة الدوال... والفرق الوحيد هو صياغة مستقبِل الـ method func (receiverName ReceiverType) MethodName(args). وعندما تُستدعى الـ method على متغير من ذلك النوع، تحصل على مرجعك إلى بياناته عبر متغير receiverName»."
+    },
+    {
+      "id": "float-format",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "لماذا استُخدم الحرف `g` بدل `f` في تنسيق رسائل الخطأ للأعداد العشرية؟",
+      "options": [
+        "لأن `g` يطبع عددًا عشريًا أدق، فبدل `7.068583` يعرض `7.0685834705770345`",
+        "لأن `f` لا تعمل مع `float64`",
+        "لأن `g` أسرع",
+        "لأن `f` تطبع الأرقام بالعربية"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«كما ترى، حُلّ الحرف g محل f، ولسبب وجيه. فاستخدام g سيطبع عددًا عشريًا أدق في رسالة الخطأ. فمثلًا، باستخدام نصف قطر 1.5 في حساب مساحة دائرة، سيعرض f القيمة 7.068583 بينما سيعرض g القيمة 7.0685834705770345»."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "learn-go-with-tests-ar/docs/questions-and-answers/context-aware-reader",
+  "title": "قارئ يراعي الـ Context",
+  "version": 1,
+  "questions": [
+    {
+      "id": "what-combined",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ما التجريدان اللذان دُمجا في القارئ الذي يراعي الـ context؟",
+      "options": [
+        "`context.Context` و`io.Reader`",
+        "`io.Writer` و`http.Handler`",
+        "`sync.Mutex` و`time.Timer`",
+        "`os.File` و`bufio.Scanner`"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«يوضح هذا الفصل كيف نطوّر بالاختبار أولًا io.Reader يراعي الـ context... دمجا بين تجريدين بسيطين (context.Context وio.Reader) لتحقيق ذلك»."
+    },
+    {
+      "id": "why-cancel-reader",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "لماذا يفيد أن يكون القارئ مراعيًا للـ context؟",
+      "options": [
+        "لأنه لا ضمانات بشأن سرعة `io.Reader`؛ فقد يستغرق نانوثانية واحدة أو مئات الساعات، فيفيد أن تكون قادرًا على إلغاء المهام المكلفة",
+        "لأن `io.Reader` لا يعمل بدون context",
+        "لأن القراءة من الملفات محظورة في Go",
+        "لأن الـ context يضاعف السرعة"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«عندما تستخدم io.Reader فلا ضمانات لديك بشأن السرعة؛ فقد يستغرق نانوثانية واحدة أو مئات الساعات. وقد تجد أنه من المفيد أن تكون قادرًا على إلغاء هذا النوع من المهام في تطبيقك»."
+    },
+    {
+      "id": "delegation",
+      "type": "multiple-choice",
+      "difficulty": 3,
+      "prompt": "ما النمط الذي يُلجأ إليه عادةً عند محاولة تعزيز شيء مثل `io.Reader` بشيء آخر؟",
+      "options": [
+        "نمط التفويض (delegation pattern)، بأن تلفّ المفوَّض لديك وتكتب اختبارًا يثبت أنه لم يكسر السلوك العادي",
+        "نمط المفرد (singleton)",
+        "الوراثة المتعددة",
+        "نسخ كود المكتبة القياسية"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«عندما تحاول تعزيز شيء ما (مثل io.Reader) بشيء آخر، فعادةً ما تريد اللجوء إلى نمط التفويض (delegation pattern)... ومن الطرق السهلة لبدء هذا النوع من العمل أن تلفّ المفوَّض (delegate) لديك وتكتب اختبارًا»."
+    }
+  ]
+}

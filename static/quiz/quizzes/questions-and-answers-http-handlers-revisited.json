@@ -1,0 +1,55 @@
+{
+  "id": "learn-go-with-tests-ar/docs/questions-and-answers/http-handlers-revisited",
+  "title": "إعادة زيارة معالجات HTTP",
+  "version": 1,
+  "questions": [
+    {
+      "id": "handlerfunc-type",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "ما نوع `http.HandlerFunc`؟",
+      "options": [
+        "مهايئ يسمح باستخدام الدوال العادية كمعالجات HTTP، وصورته `type HandlerFunc func(ResponseWriter, *Request)`",
+        "واجهة يجب أن تحققها الـ structs",
+        "إطار عمل لإدارة المسارات",
+        "نوع يمثل استجابة HTTP"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«النوع HandlerFunc هو مهايئ (adapter) يسمح باستخدام الدوال العادية كمعالجات HTTP. type HandlerFunc func(ResponseWriter, *Request)»، فمعالج HTTP في Go مجرد دالة."
+    },
+    {
+      "id": "how-to-test-handler",
+      "type": "multiple-choice",
+      "difficulty": 2,
+      "prompt": "كيف نختبر معالج HTTP بسيطًا في Go؟",
+      "options": [
+        "نستدعي الدالة مباشرة ونمرّر `httptest.ResponseRecorder` كوسيط `http.ResponseWriter` لنسجّل ما أُرسل",
+        "نشغّل خادمًا حقيقيًا ونستخدم متصفحًا",
+        "نستخدم `go test -bench` فقط",
+        "نكتب اختبار قبول صندوق أسود دائمًا"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«لاختبار دالتنا، نستدعيها. في اختبارنا نمرر httptest.ResponseRecorder كوسيط http.ResponseWriter، وستستخدمه دالتنا لكتابة استجابة HTTP. وسيسجّل المسجّل (recorder) ما أُرسل... ثم يمكننا إجراء تحققاتنا»."
+    },
+    {
+      "id": "service-interface",
+      "type": "multiple-choice",
+      "difficulty": 3,
+      "prompt": "ماذا حقّق التصميم الجديد الذي أخذ `UserService` كواجهة (interface)؟",
+      "options": [
+        "فصل اهتمامات HTTP عن أي تنفيذ محدد، فصار اختبار المعالج سهلًا بـ`MockUserService`، وصار من الممكن اختبار طبقة الاستمرارية ومنطق العمل على حدة",
+        "إلغاء الحاجة إلى قاعدة بيانات",
+        "تسريع الاستعلامات",
+        "إلغاء الحاجة إلى اختبارات"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "«الواجهات (interfaces) طريقة رائعة لضمان فصل اهتماماتنا المتعلقة بـHTTP عن أي تنفيذ (implementation) محدد... وبما أن معالجنا لم يعد مرتبطًا بتنفيذ محدد للتخزين، يصبح من السهل جدًا أن نكتب MockUserService»."
+    }
+  ]
+}
