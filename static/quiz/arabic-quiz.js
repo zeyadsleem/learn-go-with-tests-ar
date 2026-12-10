@@ -148,7 +148,7 @@
   };
 
   Quiz.prototype.render = function () {
-    var self = this;
+    this.mount.setAttribute('data-aq-mounted', '1');
     var root = make('section', 'aq', { dir: 'rtl', lang: 'ar', 'data-aq-id': this.key });
     var head = make('header', 'aq-head');
     var title = make('p', 'aq-eyebrow', { text: 'اختبر فهمك' });
@@ -454,7 +454,7 @@
     return Promise.all(nodes.map(function (node) {
       var url = node.getAttribute('data-quiz');
       var target = node;
-      if (!url) return null;
+      if (!url || node.hasAttribute('data-aq-mounted')) return null;
       return fetchJson(new URL(url, location.href).href)
         .then(function (raw) {
           var quiz = normalizeQuiz(raw, url);
