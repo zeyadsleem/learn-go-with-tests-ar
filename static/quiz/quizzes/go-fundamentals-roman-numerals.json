@@ -1,6 +1,6 @@
 {
   "id": "learn-go-with-tests-ar/docs/go-fundamentals/roman-numerals",
-  "title": "مقدمة إلى الاختبارات القائمة على الخصائص (Property Based Tests)",
+  "title": "الأرقام الرومانية",
   "version": 1,
   "questions": [
     {
